@@ -1,4 +1,6 @@
-using Clinica-veterinaria.Interfaces;
+using System;
+using System.Collections.Generic;
+using Interfaces;
 
 namespace Models;
 
@@ -57,7 +59,8 @@ public class Cliente : IRegistrable, INotificable
         Console.WriteLine($"Cliente registrado: {Nombre}, Teléfono: {Telefono}");
     }
 
-    public void Notificar(string mensaje) {
-        Console.WriteLine($"Notificación para {Nombre}: {mensaje}");
+    public void Notificar()
+    {
+        Console.WriteLine($"Notificación para {Nombre}");
     }
 }

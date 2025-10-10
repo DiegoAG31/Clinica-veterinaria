@@ -1,6 +1,10 @@
+#nullable enable
+using System;
+using Interfaces;
+
 namespace Models;
 
-public class Mascota : Animal
+public class Mascota : Animal, IAtendible, IRegistrable
 {
     private string _raza;
     private Cliente? _dueno;
@@ -44,6 +48,16 @@ public class Mascota : Animal
         Console.WriteLine($"Mascota: Nombre={Nombre}, Especie={Especie}, Raza={Raza}, Edad={Edad}");
         if (Dueno != null)
             Console.WriteLine($"Dueño: {Dueno.Nombre}");
+    }
+
+    public void Registrar()
+    {
+        Console.WriteLine($"Mascota registrada: Nombre={Nombre}, Especie={Especie}, Raza={Raza}, Edad={Edad}");
+    }
+
+    public void Atender()
+    {
+        Console.WriteLine($"Atendiendo a la mascota: {Nombre}");
     }
 
 }

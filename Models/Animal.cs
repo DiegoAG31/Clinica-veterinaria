@@ -2,7 +2,7 @@ using System;
 
 namespace Models;
 
-public class Animal
+public abstract class Animal
 {
     private string _nombre;
     private int _edad;

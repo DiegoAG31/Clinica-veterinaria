@@ -1,32 +1,26 @@
 using System.Collections.Generic;
 using Models;
+using Repositories;
 
 namespace Services;
 
 public class ServicioVeterinario
 {
-    private static List<Veterinario> veterinarios = new List<Veterinario>();
+    private readonly VeterinarioRepository _repo = new VeterinarioRepository();
 
     public bool AgregarVeterinario(Veterinario vet)
     {
-        if (veterinarios.Exists(v => v.Id == vet.Id))
-            return false;
-        veterinarios.Add(vet);
-        return true;
+        return _repo.Agregar(vet);
     }
 
     public Veterinario BuscarVeterinarioPorId(int id)
     {
-        return veterinarios.Find(v => v.Id == id);
+        return _repo.BuscarPorId(id);
     }
 
     public bool EliminarVeterinario(int id)
     {
-        var vet = BuscarVeterinarioPorId(id);
-        if (vet == null)
-            return false;
-        veterinarios.Remove(vet);
-        return true;
+        return _repo.Eliminar(id);
     }
 
     public List<Cita> ListarCitasPorVeterinario(int id)
@@ -37,6 +31,6 @@ public class ServicioVeterinario
 
     public List<Veterinario> ObtenerTodos()
     {
-        return veterinarios;
+        return _repo.ObtenerTodos();
     }
 }

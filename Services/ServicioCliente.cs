@@ -1,36 +1,30 @@
 using System.Collections.Generic;
 using Models;
+using Repositories;
 
 namespace Services;
 
 public class ServicioCliente
 {
-    private static List<Cliente> clientes = new List<Cliente>();
+    private readonly ClienteRepository _repo = new ClienteRepository();
 
     public bool AgregarCliente(Cliente cliente)
     {
-        if (clientes.Exists(c => c.Id == cliente.Id))
-            return false;
-        clientes.Add(cliente);
-        return true;
+        return _repo.Agregar(cliente);
     }
 
     public Cliente BuscarClientePorId(int id)
     {
-        return clientes.Find(c => c.Id == id);
+        return _repo.BuscarPorId(id);
     }
 
     public bool EliminarCliente(int id)
     {
-        var cliente = BuscarClientePorId(id);
-        if (cliente == null)
-            return false;
-        clientes.Remove(cliente);
-        return true;
+        return _repo.Eliminar(id);
     }
 
     public List<Cliente> ObtenerTodos()
     {
-        return clientes;
+        return _repo.ObtenerTodos();
     }
 }

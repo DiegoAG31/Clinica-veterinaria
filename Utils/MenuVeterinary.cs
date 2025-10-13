@@ -113,19 +113,20 @@ namespace DefaultNamespace
                 Console.WriteLine("ID inválido.");
                 return;
             }
+            var citas = servicio.ListarCitasPorVeterinario(id);
             var vet = servicio.BuscarVeterinarioPorId(id);
             if (vet == null)
             {
                 Console.WriteLine("Veterinario no encontrado.");
                 return;
             }
-            if (vet.Citas.Count == 0)
+            if (citas.Count == 0)
             {
                 Console.WriteLine("El veterinario no tiene citas registradas.");
                 return;
             }
             Console.WriteLine($"Citas del veterinario {vet.Nombre}:");
-            foreach (var cita in vet.Citas)
+            foreach (var cita in citas)
             {
                 cita.MostrarInformacion();
             }

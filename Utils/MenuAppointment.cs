@@ -9,6 +9,7 @@ public class MenuAppointment
 {
     private readonly ServicioMascota servicioMascota = new ServicioMascota();
     private readonly ServicioVeterinario servicioVeterinario = new ServicioVeterinario();
+    private readonly ServicioCita servicioCita = new ServicioCita();
 
     public void Mostrar()
     {
@@ -36,7 +37,6 @@ public class MenuAppointment
 
     private void AgendarCita()
     {
-        // Obtener listas de mascotas y veterinarios desde los servicios
         var mascotas = servicioMascota.ObtenerTodas();
         var veterinarios = servicioVeterinario.ObtenerTodos();
         if (mascotas == null || veterinarios == null)
@@ -83,8 +83,9 @@ public class MenuAppointment
         string descripcion = Console.ReadLine();
 
         // Generar ID de cita único
-        int idCita = vet.Citas.Count > 0 ? vet.Citas[vet.Citas.Count - 1].Id + 1 : 1;
+        int idCita = servicioCita.ObtenerTodas().Count > 0 ? servicioCita.ObtenerTodas()[^1].Id + 1 : 1;
         var cita = new Cita(idCita, fecha, descripcion, vet.Id);
+        servicioCita.AgregarCita(cita);
         vet.Citas.Add(cita);
         Console.WriteLine($"Cita agendada exitosamente para la mascota {mascota.Nombre} con el veterinario {vet.Nombre}.");
     }

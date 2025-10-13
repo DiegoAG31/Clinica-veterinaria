@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using Models;
 using Services;
 
@@ -7,8 +6,6 @@ namespace DefaultNamespace;
 
 public class MenuPet
 {
-    // Repositorio en memoria para mascotas
-    private static List<Mascota> mascotas = new List<Mascota>();
     private readonly ServicioMascota servicio = new ServicioMascota();
     private readonly ServicioCliente servicioCliente = new ServicioCliente();
 
